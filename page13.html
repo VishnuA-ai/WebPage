@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Music Player - My Lovely Sister">
+    <title>Music - To My Lovely Sister</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-heart">
+            <svg viewBox="0 0 32 29.6">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        <div class="loading-percentage">0%</div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <p class="loading-text">Loading beautiful memories...</p>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="luxury-nav">
+        <a href="page1.html" class="nav-logo">💖 Sister Love</a>
+        <div class="nav-links">
+            <a href="page2.html" class="nav-link">Hero</a>
+            <a href="page3.html" class="nav-link">Childhood</a>
+            <a href="page4.html" class="nav-link">Selfie</a>
+            <a href="page5.html" class="nav-link">Love & Fun</a>
+            <a href="page13.html" class="nav-link">Music</a>
+            <a href="page12.html" class="nav-link">Tribute</a>
+        </div>
+    </nav>
+
+    <!-- Music Player Page Content -->
+    <div class="page-container">
+        <div class="section-bg"></div>
+        
+        <div class="music-player glassmorphism" style="max-width: 600px; padding: 60px 40px; text-align: center; z-index: 2;">
+            <h2 class="portrait-title" style="margin-bottom: 20px;">Music For You 🎵</h2>
+            
+            <div class="music-visualizer paused" style="display: flex; justify-content: center; align-items: flex-end; gap: 8px; height: 80px; margin-bottom: 40px;">
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite;"></div>
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite 0.1s;"></div>
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite 0.2s;"></div>
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite 0.3s;"></div>
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite 0.4s;"></div>
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite 0.3s;"></div>
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite 0.2s;"></div>
+                <div class="bar" style="width: 12px; background: var(--gradient-gold); border-radius: 6px; animation: equalizer 0.5s ease-in-out infinite 0.1s;"></div>
+            </div>
+            
+            <div class="music-info" style="margin-bottom: 40px;">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 10px;">Special Song</h3>
+                <p style="color: var(--champagne); font-size: 1.2rem;">For my lovely sister</p>
+            </div>
+            
+            <div class="music-controls" style="display: flex; justify-content: center; margin-bottom: 40px;">
+                <button id="play-btn" class="control-btn" style="width: 80px; height: 80px; background: var(--gradient-gold); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition-smooth); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5); outline: none;">
+                    <svg class="play-icon" viewBox="0 0 24 24" fill="var(--dark-purple)" style="width: 40px; height: 40px;">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg class="pause-icon" viewBox="0 0 24 24" fill="var(--dark-purple)" style="width: 40px; height: 40px; display: none;">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="progress-container" style="margin-bottom: 30px;">
+                <div class="progress-bar" style="width: 100%; height: 8px; background: rgba(212, 175, 55, 0.2); border-radius: 4px; overflow: hidden; margin-bottom: 15px; cursor: pointer;">
+                    <div class="progress-fill" style="height: 100%; background: var(--gradient-gold); width: 0%; transition: width 0.1s linear;"></div>
+                </div>
+                <span class="time-display" style="font-size: 1rem; color: var(--champagne);">0:00 / 0:00</span>
+            </div>
+            
+            <div class="volume-container" style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+                <svg class="volume-icon" viewBox="0 0 24 24" fill="var(--gold)" style="width: 30px; height: 30px;">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                </svg>
+                <input type="range" id="volume-slider" min="0" max="100" value="70" class="volume-slider" style="width: 200px; height: 8px; -webkit-appearance: none; appearance: none; background: rgba(212, 175, 55, 0.2); border-radius: 4px; outline: none;">
+            </div>
+            
+            <audio id="audio-player" src="assets/music/song.mp3"></audio>
+        </div>
+        
+        <div class="page-nav">
+            <a href="page1.html" class="nav-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                    <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="page12.html" class="nav-btn primary">
+                <span>Final Tribute</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize music player specifically for this page
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audio-player');
+            const playBtn = document.getElementById('play-btn');
+            const progressBar = document.querySelector('.progress-bar');
+            const progressFill = document.querySelector('.progress-fill');
+            const timeDisplay = document.querySelector('.time-display');
+            const volumeSlider = document.getElementById('volume-slider');
+            const visualizer = document.querySelector('.music-visualizer');
+            
+            let isPlaying = false;
+            
+            if (playBtn && audioPlayer) {
+                playBtn.addEventListener('click', function() {
+                    if (isPlaying) {
+                        audioPlayer.pause();
+                        playBtn.classList.remove('playing');
+                        visualizer.classList.add('paused');
+                    } else {
+                        audioPlayer.play().catch(function(error) {
+                            console.log('Audio play error:', error);
+                            alert('Please click the page first to enable audio playback');
+                        });
+                        playBtn.classList.add('playing');
+                        visualizer.classList.remove('paused');
+                    }
+                    isPlaying = !isPlaying;
+                });
+            }
+            
+            if (audioPlayer) {
+                audioPlayer.addEventListener('timeupdate', function() {
+                    if (progressFill && progressBar) {
+                        const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                        progressFill.style.width = progress + '%';
+                    }
+                    
+                    if (timeDisplay) {
+                        const currentMinutes = Math.floor(audioPlayer.currentTime / 60);
+                        const currentSeconds = Math.floor(audioPlayer.currentTime % 60);
+                        const durationMinutes = Math.floor(audioPlayer.duration / 60) || 0;
+                        const durationSeconds = Math.floor(audioPlayer.duration % 60) || 0;
+                        
+                        timeDisplay.textContent = `${currentMinutes}:${currentSeconds.toString().padStart(2, '0')} / ${durationMinutes}:${durationSeconds.toString().padStart(2, '0')}`;
+                    }
+                });
+                
+                audioPlayer.addEventListener('loadedmetadata', function() {
+                    if (timeDisplay) {
+                        const durationMinutes = Math.floor(audioPlayer.duration / 60) || 0;
+                        const durationSeconds = Math.floor(audioPlayer.duration % 60) || 0;
+                        timeDisplay.textContent = `0:00 / ${durationMinutes}:${durationSeconds.toString().padStart(2, '0')}`;
+                    }
+                });
+                
+                audioPlayer.addEventListener('ended', function() {
+                    isPlaying = false;
+                    if (playBtn) playBtn.classList.remove('playing');
+                    if (visualizer) visualizer.classList.add('paused');
+                    if (progressFill) progressFill.style.width = '0%';
+                });
+            }
+            
+            if (progressBar && audioPlayer) {
+                progressBar.addEventListener('click', function(e) {
+                    const rect = progressBar.getBoundingClientRect();
+                    const percent = (e.clientX - rect.left) / rect.width;
+                    audioPlayer.currentTime = percent * audioPlayer.duration;
+                });
+            }
+            
+            if (volumeSlider && audioPlayer) {
+                volumeSlider.addEventListener('input', function(e) {
+                    audioPlayer.volume = e.target.value / 100;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
